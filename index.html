@@ -1,35 +1,62 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>长尾驾驶场景 · 参考图优化方案</title>
-<style>
-*{box-sizing:border-box}body{margin:0;color:#142933;background:#f4f6f8;font:16px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
-main,nav{max-width:1130px;padding:0 32px;margin:auto}
-header{background:white;border-bottom:1px solid #dce3e6}
-nav{display:flex;gap:30px;align-items:center;height:72px}
-nav b{margin-right:auto;font-size:20px}a{color:#087765;text-underline-offset:5px;text-decoration-thickness:1px}
-main{padding-top:36px;padding-bottom:55px}h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,4.4vw,48px);line-height:1.4;letter-spacing:.015em;margin-bottom:10px}h2{font-size:24px;margin:34px 0 14px}h3{font-size:19px;margin:0 0 7px}p{color:#435963}
-.lead{max-width:48em;font-size:17px}.stats{display:grid;grid-template-columns:repeat(3,1fr);background:#0b5e55;color:white;border-radius:14px;margin-top:26px;padding:22px 12px}
-.stats div{text-align:center;border-left:1px solid #ffffff4d;font-size:14px;color:#e1f5ec}.stats div:first-child{border:0}.stats strong{display:block;font-size:36px;line-height:1.3;font-variant-numeric:tabular-nums;color:#fff}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}article,details{background:white;border:1px solid #dce3e6;border-radius:12px;padding:22px 25px}article em{font:600 14px system-ui;display:inline-block;color:#087765;border-bottom:2px solid #60b497;margin-bottom:14px}details{padding:14px 22px;margin:10px 0}summary{cursor:pointer;font-weight:600;color:#075e53}details p{margin-top:8px}footer{font-size:14px;color:#526975;margin-top:26px;border-top:1px solid #d5dfe3;padding-top:16px}
-@media(max-width:720px){main,nav{padding-inline:16px}nav{gap:12px;height:62px;font-size:13px}nav b{font-size:16px}.grid{grid-template-columns:1fr}article{padding:18px}.stats{padding:16px 1px}.stats div{font-size:12px}.stats strong{font-size:28px}}
-</style></head>
-<body><header><nav><b>长尾驾驶场景</b><a href="#methods">优化方案</a><a href="#comparison">对照设计</a></nav></header>
-<main>
-<h1>参考图如何影响驾驶视频？</h1>
-<p class="lead">保持道路、轨迹和动作描述，改变对象的视觉参考，分别观察行人交错后的身份、动物的形态，以及车辆和施工设施周围的背景。</p>
-<div class="stats"><div><strong>48</strong>六类场景</div><div><strong>14</strong>补图对照</div><div><strong>2</strong>换底实验</div></div>
-<h2 id="methods">六类场景的选图经验</h2>
-<div class="grid">
-<article><em>01</em><h3>密集过街与鬼探头</h3><p>密集过街时，为两位关键行人分别绑定自然迈步的全身图，保持身材比例与脚部完整。重点看两人错身后衣着是否互换、步态是否自然。鬼探头先保证露出时机和可见距离。</p></article>
-<article><em>02</em><h3>动物横穿</h3><p>优先选择与运动方向一致的侧身照，检查四肢、头尾和接地。长颈鹿在部分样例中出现形态异常，后续默认采用三维框、轨迹和对象描述，省去参考图。</p></article>
-<article><em>03</em><h3>异型工程车与道路施工</h3><p>跟拍工程车时，侧后视照片能同时交代车尾和侧面机具。施工区内关系固定的设施可以整组配图，移动机具单独控制。比较原背景、中灰底和白底时，留意轮组连接和背景物体粘连。</p></article>
-<article><em>04</em><h3>车载异物掉落</h3><p>参考图呈现载车和装载初态。只控制载车轨迹，通过文字描述脱落行为。观察货物能否自然离开车辆，以及车上是否残留同一个物体。未指定的掉落时刻不作为失败依据。</p></article>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>参考图优化对比 · 长尾驾驶场景</title>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="board.css"><script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="bar">
+<a class="brand" href="#compare/s02"><img src="mark.svg" alt="">长尾驾驶场景</a>
+<nav><a id="comparison" href="#compare/s02"><i data-icon="pair"></i>优化对比<span>16</span></a><a id="library" href="#gallery"><i data-icon="grid"></i>全部场景<span>48</span></a></nav>
+<button id="explain" class="how"><i data-icon="book"></i>优化方案</button>
+</div></header>
+<div id="failure" hidden>未能载入记录，请刷新页面。</div>
+<main id="viewer" hidden>
+<aside><div class="railHead"><strong id="railTitle">对照案例</strong><span id="counter"></span></div><div id="filters" class="tabs"></div><div id="rail"></div></aside>
+<div class="right">
+<div class="intro"><div class="introText"><div class="eyebrow" id="crumb"></div>
+<h1 id="title"></h1></div>
+<div class="pager"><button class="sq" id="prev" aria-label="上一案例" title="上一案例"><i data-icon="left"></i></button><button class="sq" id="next" aria-label="下一案例" title="下一案例"><i data-icon="right"></i></button></div>
 </div>
-<h2 id="comparison">如何理解这 16 组对照</h2>
-<details open><summary>8 组行人和 6 组动物</summary><p>保持地图、轨迹、文字、权重和随机种子相同，增加参考图后重新生成。两轮使用不同的硬件实例。重点观察人物身份、动物外观和运动自然度。</p></details>
-<details><summary>压路机与施工导向牌</summary><p>压路机比较原背景、灰底、白底，并分别测试两种纯色背景叠加前景掩码。施工导向牌同时改变了底色和掩码，无法把变化单独归因于底色。</p></details>
-<footer>这是对历史案例的定性复核。此页仅展示方案与对照设计，未公开视频及参考图。</footer>
-</main></body></html>
+<div id="short"></div>
+<div id="variants" hidden></div>
+<section id="stage" aria-label="同步对比播放器">
+<div id="players"></div>
+<div class="playerbar">
+<button class="mainplay" id="play" aria-label="播放" title="播放 / 暂停（空格）"></button>
+<button class="step" id="back" title="上一帧（←）" aria-label="上一帧"><i data-icon="back"></i></button>
+<button class="step" id="forward" title="下一帧（→）" aria-label="下一帧"><i data-icon="forward"></i></button>
+<span id="time"></span>
+<div class="seekBox"><input type="range" min="0" max="56" step="1" value="0" id="seek" aria-label="同步逐帧查看"></div>
+<span id="frameNo"></span>
+<select id="rate" title="播放速度" aria-label="播放速度"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1.0×</option><option value="1.5">1.5×</option><option value="2">2.0×</option></select>
+<button id="repeat" class="on" aria-pressed="true" title="循环播放" aria-label="循环播放"><i data-icon="repeat"></i></button>
+<button id="full" title="全屏对比" aria-label="全屏"><i data-icon="expand"></i></button>
+</div>
+<div id="wait" hidden></div>
+</section>
+<section id="findings">
+<article class="finding"><div class="topline"><h2><i data-icon="eye"></i><span id="observe"></span></h2><button id="jump"></button></div><p id="insight"></p></article>
+<article class="photos"><div class="topline"><h2><i data-icon="pic"></i><span id="refLabel"></span></h2><small id="refHelp">点击放大</small></div><div id="refs"></div></article>
+</section>
+<details id="inputs"><summary><i data-icon="layers"></i>场景条件与模型参数<span id="conditionHint"></span><i data-icon="down"></i></summary><div id="details"></div></details>
+<p id="limit"></p>
+</div>
+</main>
+<section id="catalog" hidden>
+<div class="catalogTop"><div><div class="eyebrow">SHOWCASE 48</div><h1>六类长尾场景</h1></div><p>每类 8 条。14 条可查看补图前后对照，其余 34 条保留原片。<br>独立的 2 组换底实验仅收录在「优化对比」中。</p></div>
+<div class="galleryControls"><div id="cats"></div><label id="lookup"><i data-icon="search"></i><input id="query" placeholder="搜索场景或编号" type="search" autocomplete="off"></label></div>
+<div id="grid"></div><p id="empty" hidden>没有找到相符的场景，可切换类别或修改关键词。</p>
+</section>
+<dialog id="zoom"><div class="dialogTop"><b id="zlabel">参考图</b><button aria-label="关闭大图" data-close><i data-icon="close"></i></button></div><img id="big" alt="模型输入参考图"><a id="saveImg" download><i data-icon="download"></i>下载参考图</a></dialog>
+<dialog id="methods"><div class="dialogTop"><h2>参考图优化方案</h2><button aria-label="关闭方案" data-close><i data-icon="close"></i></button></div>
+<div class="info">
+<p class="lead">保持道路、对象轨迹和动作描述，改变对象的视觉参考，观察人物身份、动物形态和背景干扰有什么变化。</p>
+<div class="method"><b>01</b><div><h3>密集行人 · 给关键人物单独配图</h3><p>每组挑两位容易在交会时混淆的行人，按前进方向匹配迈步中的全身照，分别绑定到对应的对象 ID。尽量保留脚部和身体比例，其余行人继续使用对象文本。</p><a href="#compare/s02">看交错后的身份辨识 →</a></div></div>
+<div class="method"><b>02</b><div><h3>动物横穿 · 对齐物种、侧面和行进方向</h3><p>优先选择头尾和四肢完整、朝向与轨迹一致的照片。观察体态和步态，也留意有没有新增物体跟着主体移动。黑熊和长颈鹿展示了两种不同的结果。</p><a href="#compare/s32">黑熊 →</a><a href="#compare/s08">长颈鹿的局限 →</a></div></div>
+<div class="method"><b>03</b><div><h3>独立设施与车辆 · 降低背景干扰</h3><p>保留主体像素和位置，比较原背景、中灰底与白底。压路机额外比较是否用掩码筛选参考 token 并给粘贴区域加权。导向牌换底时同时启用了这两项操作，无法单独归因于底色。</p><a href="#compare/drum">压路机 →</a><a href="#compare/sign">施工导向牌 →</a></div></div>
+<div class="method"><b>04</b><div><h3>其余案例 · 根据场景选择条件</h3><p>跟拍工程车优先选后视或侧后视，横穿选侧视。紧凑的施工区可以用一张整组实景图，独立移动的机具单独控制。掉落只控制载车及初态，不额外给掉落物框。鬼探头沿用对象文本。</p><a href="#gallery">浏览六类成片 →</a></div></div>
+<div class="boundary"><strong>对照范围</strong><p>六类共 48 个场景，其中 8 条密集行人、6 条动物各有一版补图重推，新增 22 次图像绑定。两次使用相同权重、种子、地图、轨迹与文本，运行硬件实例不同。另有两个独立换底实验，共 8 条视频。页面呈现定性观察，不统计胜率。</p></div>
+</div></dialog>
+</body></html>
