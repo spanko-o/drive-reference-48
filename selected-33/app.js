@@ -4,8 +4,49 @@ const film=$('film'), tabs=$('groups'), grid=$('clips'), query=$('find');
 const groupNames=['全部',...new Set(cases.map(x=>x.group))];
 let group='全部',items=cases,selected,changeTimer;
 function make(tag,text){const el=document.createElement(tag);el.textContent=text;return el}
+const viewer=$('viewer');
+let refIndex=0,resumeKey=null;
+function showImage(n){
+ const refs=selected.refs;
+ refIndex=(n+refs.length)%refs.length;
+ const r=refs[refIndex];
+ $('imageTitle').textContent=selected.key+' · '+r.label+'参考图';
+ $('imageFull').src=r.src;$('imageFull').alt=selected.name+'，'+r.label;
+ $('imagePos').textContent=(refIndex+1)+' / '+refs.length;
+ $('imagePrev').disabled=$('imageNext').disabled=refs.length===1;
+ $('imageSave').href=r.src;
+ $('imageSave').download='XIZHEAI-'+r.src.split('/').pop();
+ if(!viewer.open){
+   resumeKey=film.paused?null:selected.key;
+   film.pause();viewer.showModal()
+ }
+}
+function drawRefs(item){
+ if(!item.refs){$('refCount').textContent='请刷新页面加载参考图';$('refHint').textContent='';$('thumbs').replaceChildren();return}
+ const refs=item.refs,thumbs=$('thumbs');
+ thumbs.replaceChildren();thumbs.style.setProperty('--cols',String(refs.length||1));
+ $('refCount').textContent=refs.length?String(refs.length):'本片未使用参考图';
+ $('refHint').textContent=!refs.length?'':item.key==='A01'?'原图 · 推理时另作前景处理':'点击放大';
+ refs.forEach((r,i)=>{
+   const b=make('button',''),pic=new Image();
+   b.type='button';b.setAttribute('aria-label','放大'+item.key+' '+r.label+'参考图');
+   b.setAttribute('aria-haspopup','dialog');
+   pic.src=r.src;pic.alt=item.name+'，'+r.label;
+   b.append(pic,make('span',r.label));b.onclick=()=>showImage(i);thumbs.append(b);
+ });
+}
+$('imagePrev').onclick=()=>showImage(refIndex-1);
+$('imageNext').onclick=()=>showImage(refIndex+1);
+$('closeImage').onclick=()=>viewer.close();
+viewer.onclick=e=>{if(e.target===viewer)viewer.close()};
+viewer.onclose=()=>{
+ if(selected.key===resumeKey)film.play().catch(()=>{});
+ resumeKey=null;
+};
 function load(item,user=false){
+ if(viewer.open){resumeKey=null;viewer.close()}
  selected=item;
+ drawRefs(item);
  for(const id of ['ident','type','name'])$(id).textContent=item[{ident:'key',type:'group',name:'name'}[id]];
  const src='clips/'+item.key+'.mp4',fallback='compat/'+item.key+'.webm';
  $('download').href=src;$('download').download='XIZHEAI-'+item.key+'.mp4';
@@ -77,6 +118,10 @@ $('copy').onclick=async()=>{
 };
 window.addEventListener('keydown',e=>{
  if(e.metaKey||e.altKey||e.ctrlKey||e.target.matches('input,video,textarea'))return;
+ if(viewer.open){
+   if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();showImage(refIndex+(e.key==='ArrowRight'?1:-1))}
+   return
+ }
  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();move(e.key==='ArrowRight'?1:-1)}
  if(e.key===' '&&!e.target.closest('button,a')){e.preventDefault();film.paused?film.play().catch(()=>{}):film.pause()}
 });

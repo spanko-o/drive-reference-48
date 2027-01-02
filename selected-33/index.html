@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b1114">
-<meta name="description" content="XIZHEAI 自动驾驶长尾场景短片。六类场景，33 条前视生成视频。">
+<meta name="description" content="XIZHEAI 自动驾驶长尾场景选集，查看 33 条前视生成视频及推理所用的参考图。">
 <title>XIZHEAI · 驾驶长尾场景选集</title>
-<link rel="icon" href="xizhe.svg"><link rel="stylesheet" href="style.css">
-<script src="cases.js" defer></script><script src="app.js" defer></script>
+<link rel="icon" href="xizhe.svg"><link rel="stylesheet" href="style.css?v=refs1">
+<script src="cases.js?v=refs1" defer></script><script src="app.js?v=refs1" defer></script>
 <style>@media(max-width:400px){.bar .series,.bar .line{display:none}}</style>
 </head>
 <body>
@@ -41,10 +41,24 @@
 </div>
 </section>
 <aside>
+<section class="refs" aria-labelledby="refHeading">
+<div class="refhead"><h2 id="refHeading">参考图</h2><span id="refCount"></span><span id="refHint">点击放大</span></div>
+<div id="thumbs"></div>
+</section>
 <div class="listhead"><h2>片单</h2><span id="count"></span><label title="搜索片名或编号"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg><input id="find" type="search" placeholder="片名或编号" maxlength="60" aria-label="搜索片名或编号"></label></div>
 <div id="clips" aria-label="视频列表"></div>
 </aside>
 </div>
-<footer><span>仅供研究展示，画面均为模型生成。</span><span class="keys">← → 切换视频　　空格 播放或暂停</span></footer>
+<footer><span>视频为模型生成，参考图为对应的推理输入。仅供研究展示。</span><span class="keys">← → 切换视频　　空格 播放或暂停</span></footer>
 </main>
+<dialog id="viewer" aria-labelledby="imageTitle">
+<div class="viewerbar"><h2 id="imageTitle"></h2>
+<button id="closeImage" aria-label="关闭参考图" autofocus><svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19L19 5"/></svg></button></div>
+<img id="imageFull" alt="">
+<div class="viewerbar">
+<button id="imagePrev" class="arrow" aria-label="上一张参考图"><svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></button>
+<span id="imagePos"></span>
+<button id="imageNext" class="arrow" aria-label="下一张参考图"><svg viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg></button>
+<a class="save" id="imageSave" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 15v5h16v-5"/></svg>下载参考图</a>
+</div></dialog>
 </body></html>
