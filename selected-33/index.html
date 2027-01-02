@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1114">
+<meta name="description" content="XIZHEAI 自动驾驶长尾场景短片。六类场景，33 条前视生成视频。">
+<title>XIZHEAI · 驾驶长尾场景选集</title>
+<link rel="icon" href="xizhe.svg"><link rel="stylesheet" href="style.css">
+<script src="cases.js" defer></script><script src="app.js" defer></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="logo" href="./" aria-label="XIZHEAI 首页"><img src="xizhe.svg" width="37" height="32" alt="">XIZHEAI</a>
+<span class="line"></span><span class="series">驾驶场景研究</span>
+<span class="tag">DRIVING SCENES <i>/</i> 01</span>
+</div></header>
+<main class="wrap">
+<div class="intro">
+<div><p class="over">SELECTED FILMS</p><h1>长尾场景选集</h1></div>
+<div class="desc"><b>33</b> 条生成视频 <i></i> 6 类场景 <i></i> 前视 480p</div>
+</div>
+<nav id="groups" aria-label="按场景浏览"></nav>
+<div class="body">
+<section class="screen">
+<div id="stage">
+<video id="film" controls muted playsinline autoplay loop preload="metadata" aria-label="前视成片"></video>
+<div id="error" hidden>当前浏览器无法播放，请下载原片查看。</div>
+</div>
+<div class="titlebar">
+<div class="text"><div class="caption"><b id="ident"></b><span id="type"></span></div>
+<h2 id="name"></h2></div>
+<a class="save" id="download" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 15v5h16v-5"/></svg>下载原片</a>
+</div>
+<div class="panel">
+<button id="prev" class="arrow" aria-label="上一条" title="上一条"><svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></button>
+<span id="pos"></span>
+<button id="next" class="arrow" aria-label="下一条" title="下一条"><svg viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg></button>
+<button id="auto" role="switch" aria-checked="false"><span>连续播放</span><i></i></button>
+<button id="copy" title="复制当前视频的链接"><svg viewBox="0 0 24 24"><path d="M14 7h4a5 5 0 1 1 0 10h-4m-4 0H6A5 5 0 0 1 6 7h4m-3 5h10"/></svg><span>复制链接</span></button>
+</div>
+</section>
+<aside>
+<div class="listhead"><h2>片单</h2><span id="count"></span><label title="搜索片名或编号"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg><input id="find" type="search" placeholder="片名或编号" maxlength="60" aria-label="搜索片名或编号"></label></div>
+<div id="clips" aria-label="视频列表"></div>
+</aside>
+</div>
+<footer><span>仅供研究展示，画面均为模型生成。</span><span class="keys">← → 切换视频　　空格 播放或暂停</span></footer>
+</main>
+</body></html>
