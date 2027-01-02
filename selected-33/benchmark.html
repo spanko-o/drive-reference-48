@@ -85,7 +85,7 @@ footer{gap:15px;line-height:1.6}footer a{color:var(--lit)}
 <button aria-controls="main" aria-pressed="true">主表</button>
 <button aria-controls="ordinary" aria-pressed="false">普通道路 · VBench</button>
 <button aria-controls="longtail" aria-pressed="false">长尾场景 · VBench</button>
-<span class="stamp">2027-01-01</span>
+<span class="stamp">2027-01-02</span>
 </nav>
 <div class="caption"><span>同列最佳</span><span>↓ 越低越好　↑ 越高越好</span><span class="scroll-tip">左右滑动表格可查看全部指标</span></div>
 <section id="main">
@@ -93,16 +93,16 @@ footer{gap:15px;line-height:1.6}footer a{color:var(--lit)}
 <table aria-label="驾驶视频测评">
 <colgroup span="1"></colgroup><colgroup span="6"></colgroup><colgroup span="2"></colgroup>
 <thead><tr class="group"><th rowspan="2" scope="col">生成方法</th><th colspan="6" scope="colgroup">普通道路 · 600 条</th><th colspan="2" scope="colgroup">长尾场景 · VLM 初评</th></tr>
-<tr><th scope="col">FID ↓<span>全部 57 帧</span></th><th scope="col">FVD ↓<span>前 4 秒取 16 帧</span></th>
+<tr><th scope="col">FID ↓<span>全部 57 帧</span></th><th scope="col">FVD ↓</th>
 <th scope="col">可见框召回 ↑</th><th scope="col">真实可检召回 ↑</th><th scope="col">命中 IoU ↑</th><th scope="col">车道代理 F1 ↑</th>
 <th scope="col">事件通过率 ↑<span>全部 300 条</span></th><th scope="col">身份与动作 ↑<span>联合通过率 · 284 条</span></th></tr></thead>
-<tbody><tr class="wan"><th scope="row">Wan<small>本项目</small></th><td class="best">32.4070</td><td class="best">235.1209</td><td>0.2865</td><td>0.6488</td><td>0.6416</td><td class="best">0.5528</td><td class="best">88.67%<span>266 / 300</span></td><td class="best">65.49%<span>186 / 284</span></td></tr>
-<tr class="mdv"><th scope="row">MagicDrive-V2</th><td>63.9822</td><td>943.0398</td><td>0.0595</td><td>0.1371</td><td>0.6167</td><td>0.2716</td><td>23.00%<span>69 / 300</span></td><td>4.23%<span>12 / 284</span></td></tr>
-<tr class="dwm"><th scope="row">OpenDWM</th><td>51.5567</td><td>623.5603</td><td>0.3604</td><td>0.7041</td><td>0.6877</td><td>0.4699</td><td>41.33%<span>124 / 300</span></td><td>4.93%<span>14 / 284</span></td></tr>
-<tr class="composia"><th scope="row">CompoSIA</th><td>63.5245</td><td>659.9881</td><td class="best">0.3709</td><td class="best">0.7381</td><td class="best">0.7375</td><td>0.2862</td><td>37.00%<span>111 / 300</span></td><td>8.10%<span>23 / 284</span></td></tr>
-<tr class="worlddreamer"><th scope="row">WorldDreamer</th><td>48.3860</td><td>1009.4617</td><td>0.3069</td><td>0.6799</td><td>0.6771</td><td>0.4944</td><td>9.67%<span>29 / 300</span></td><td>0.35%<span>1 / 284</span></td></tr>
-<tr class="sc"><th scope="row">ScenarioControl<sup>†</sup></th><td>49.0974</td><td>329.9341</td><td>0.3346</td><td>0.7261</td><td>0.6765</td><td>0.4209</td><td>75.33%<span>226 / 300</span></td><td>43.31%<span>123 / 284</span></td></tr>
-<tr class="lv"><th scope="row">LandV<sup>‡</sup></th><td>52.8563</td><td>427.3082</td><td>0.2511</td><td>0.5512</td><td>0.6809</td><td>0.3175</td><td>37.00%<span>111 / 300</span></td><td>4.23%<span>12 / 284</span></td></tr></tbody></table></div>
+<tbody><tr class="wan"><th scope="row">Wan<small>本项目</small></th><td class="best">32.4070</td><td class="best">159.3558</td><td>0.2865</td><td>0.6488</td><td>0.6416</td><td class="best">0.5528</td><td class="best">88.67%<span>266 / 300</span></td><td class="best">65.49%<span>186 / 284</span></td></tr>
+<tr class="mdv"><th scope="row">MagicDrive-V2</th><td>63.9822</td><td>591.7147</td><td>0.0595</td><td>0.1371</td><td>0.6167</td><td>0.2716</td><td>23.00%<span>69 / 300</span></td><td>4.23%<span>12 / 284</span></td></tr>
+<tr class="dwm"><th scope="row">OpenDWM</th><td>51.5567</td><td>450.5678</td><td>0.3604</td><td>0.7041</td><td>0.6877</td><td>0.4699</td><td>41.33%<span>124 / 300</span></td><td>4.93%<span>14 / 284</span></td></tr>
+<tr class="composia"><th scope="row">CompoSIA</th><td>63.5245</td><td>461.8198</td><td class="best">0.3709</td><td class="best">0.7381</td><td class="best">0.7375</td><td>0.2862</td><td>37.00%<span>111 / 300</span></td><td>8.10%<span>23 / 284</span></td></tr>
+<tr class="worlddreamer"><th scope="row">WorldDreamer</th><td>48.3860</td><td>748.6652</td><td>0.3069</td><td>0.6799</td><td>0.6771</td><td>0.4944</td><td>9.67%<span>29 / 300</span></td><td>0.35%<span>1 / 284</span></td></tr>
+<tr class="sc"><th scope="row">ScenarioControl<sup>†</sup></th><td>49.0974</td><td>247.7089</td><td>0.3346</td><td>0.7261</td><td>0.6765</td><td>0.4209</td><td>75.33%<span>226 / 300</span></td><td>43.31%<span>123 / 284</span></td></tr>
+<tr class="lv"><th scope="row">LandV<sup>‡</sup></th><td>52.8563</td><td>333.4452</td><td>0.2511</td><td>0.5512</td><td>0.6809</td><td>0.3175</td><td>37.00%<span>111 / 300</span></td><td>4.23%<span>12 / 284</span></td></tr></tbody></table></div>
 <p class="note"><b>长尾两列待人工校准</b>本版 VLM 在最高分并列时按“是、否、存疑”的顺序取首项，可能高估通过率。284 条有评审参考图的场景用于联合评分，各模型在生成时可用的条件不同。</p>
 </section>
 <section id="ordinary" hidden>
@@ -135,14 +135,15 @@ footer{gap:15px;line-height:1.6}footer a{color:var(--lit)}
 <dl>
 <dt>数据与范围</dt><dd>普通道路使用本项目从 nuPlan mini 留出的 600 段前视视频。长尾包括密集行人过街、鬼探头、动物横穿、道路施工、异型工程车和车载异物掉落。统计使用固定清单，手选展示不影响样本权重，后续补推的动物视频未替换原片。</dd>
 <dt>对比条件</dt><dd>各行均为本项目按同一批场景复测的结果。模型的训练数据、原生分辨率、视角及可用条件存在差异。普通道路均不提供对象图。长尾任务中，本项目的 Wan 在 284 条场景使用独立对象图，另外 16 条为无图动物。其余方法按各自接口接收几何和文本条件。</dd>
-<dt>FID 与 FVD</dt><dd>统一到 800 × 424 前视画幅。FID 分别汇总真实与生成的全部帧，每组 34,200 帧，使用 Inception‑V3 特征计算一次。FVD 按原始采集时间从前 4 秒等距取 16 个时刻，选最近帧，使用 StyleGAN‑V 的 I3D 特征，每组 600 个视频向量。不同数据集与取帧协议下的数值不可直接横比。</dd>
+<dt>FID</dt><dd>统一到 800 × 424 前视画幅。分别汇总真实与生成的全部帧，每组 34,200 帧，使用 Inception‑V3 特征计算一次。</dd>
+<dt>FVD</dt><dd>七种方法与实拍均按相同方式取样。每条视频从第 0、20、41 帧起各取连续 16 帧，帧号从 0 起算。采用 W-CODA 的画面预处理和 VideoGPT I3D，统一画幅缩放到 400 × 225，去掉顶行，中心裁剪至 224 × 224。实拍与生成各汇总 600 条视频的 1,800 个片段特征，计算一次分布距离。该指标反映画面中部的短时动态，无法衡量跨片段的连续性。</dd>
 <dt>框与车道</dt><dd>可见框召回按车辆、行人、自行车逐帧同类匹配，Faster R-CNN 检测分数与 IoU 门槛均为 0.5。真实可检召回只统计实拍中也命中的目标。命中 IoU 仅对匹配成功的框取平均。车道代理 F1 比较 YOLOPv2 在实拍与生成视频上检测的标线，容差 5 像素，未使用人工车道标注。</dd>
 <dt>事件与身份</dt><dd>Cosmos-Reason2-8B 对主体、动作结果、物理合理性全部判为通过，才记作事件通过。联合通过还要求与目标参考图的身份匹配。七种方法共用同一组 284 道有图题。存疑样本保留在分母中。自动判分可能漏判外观、步态和物理异常。</dd>
 <dt>VBench</dt><dd>按原生分辨率视频逐条计算，再分别对普通和长尾场景取平均。六个分项独立展示，不合成总分。</dd>
 <dt>† ScenarioControl</dt><dd>采用 prompt-only 权重，单次生成从默认 41 帧延长至 57 帧。</dd>
 <dt>‡ LandV</dt><dd>采用无真实首帧适配。首段不输入真实图像和激光雷达观测，后续用自身生成的六视角画面与深度续接，四段组成 57 帧，结果包含续接误差。</dd>
 </dl></details>
-<footer><span>XIZHEAI　·　2027 年 1 月 1 日全量复测　·　自动评测结果</span><a href="./">观看 33 条手选视频 →</a></footer>
+<footer><span>XIZHEAI　·　2027 年 1 月 2 日更新　·　自动评测结果</span><a href="./">观看 33 条手选视频 →</a></footer>
 </main>
 <script>
 const switches=[...document.querySelectorAll('#switch button')];
